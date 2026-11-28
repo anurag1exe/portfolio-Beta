@@ -2570,3 +2570,43 @@ html {
     transform: none;
   }
 }
+
+/* =============================================================
+   MOBILE POLISH (--mb-*)
+   Touch tap targets (>=44x44px), earlier 1-column collapse for
+   the 2-column Work gallery below 900px, chip overflow safety,
+   and .about anchor scroll margin.
+   ============================================================= */
+:root {
+  --mb-tap-min: 44px;
+  --mb-scroll-margin: 2rem;
+}
+
+.about {
+  scroll-margin-top: var(--mb-scroll-margin);
+}
+
+.chip {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 899px) {
+  .work-grid--two {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (pointer: coarse) {
+  .work-github,
+  .work-overlay-close {
+    min-width: var(--mb-tap-min);
+    min-height: var(--mb-tap-min);
+  }
+
+  .work-live,
+  .work-apk,
+  .contact-top-btn {
+    min-height: var(--mb-tap-min);
+  }
+}
