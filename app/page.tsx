@@ -5,6 +5,9 @@ import Work from "@/components/sections/work";
 import Experiments from "@/components/sections/experiments";
 import Contact from "@/components/sections/contact";
 
+/* Set to true to show the Experiments section again (add real entries to the EXPERIMENTS array in components/sections/experiments.tsx first) */
+const SHOW_EXPERIMENTS = false;
+
 export default function Home() {
   return (
     <>
@@ -18,8 +21,8 @@ export default function Home() {
         <About />
         <Skills />
         <Work />
-        <Experiments />
-        <Contact />
+        {SHOW_EXPERIMENTS && <Experiments />}
+        <Contact sectionNumber={SHOW_EXPERIMENTS ? "05" : "04"} />
       </div>
     </>
   );

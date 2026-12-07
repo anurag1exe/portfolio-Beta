@@ -1,6 +1,6 @@
 # Portfolio Project Log
-Last updated: 2026-11-28 17:21 (local time)
-Updated by: Gemini 4 Argon (via Antigravity)
+Last updated: 2026-12-07 22:46 (local time)
+Updated by: Gemini 4 Carbon (via Antigravity)
 
 ## 0. How to Read This File
 This file is the shared memory for the developer (Anurag) and every AI assistant
@@ -9,6 +9,7 @@ starting a session must read this file FIRST, follow the rules in Section 8, and
 update this file when the session ends (refresh "Last updated", sections 1, 6,
 9 and 10, and add a one-line entry to Section 10). Never delete another tool's
 entries - append.
+Start every session by reading only Section 1, Section 8, Section 9 and Section 12.
 
 ## 1. Quick Context (read this first)
 Personal developer portfolio for Anurag Kumar ("Think. Build. Repeat."). Built
@@ -19,7 +20,7 @@ first screen, then numbered sections stack below it - 01 About, 02 Skills,
 (glass card grid with 3 `// TODO` placeholder entries), and 05 Contact (one
 large glass card with real email `anuragkumar9678@gmail.com`, GitHub, LinkedIn,
 and a themed back-to-top button). All five sections are built and pass
-`npm run build` (exit 0).
+`npm run build` (exit 0). The Experiments section is intentionally hidden (SHOW_EXPERIMENTS = false in app/page.tsx); Contact is numbered 04 while it is hidden.
 
 **WHERE WE STOPPED (Resume Handoff for Tomorrow - 2026-11-27):**
 - **Active Git Repo & Branch:** Two git repos exist (`c:\Users\anura\OneDrive\Desktop\AI workflow` on `master` and `My portfolio/` on `wip-portfolio`). ONLY run git/npm commands inside `My portfolio/`. The old 2026-09-24 scaffold is live on Vercel from `origin/main` (`https://github.com/anurag1exe/My-Portfolio-blog.git`); all new work is committed on `wip-portfolio` (`e4551d9`) and pushed to remote `portfolio-new` (`https://github.com/anurag1exe/portfolio-new.git`, both `wip-portfolio` and `main`). Never push or merge to `origin/main` until the developer says the portfolio is complete.
@@ -331,6 +332,20 @@ passing "npm run build" before moving on.
       badges align right on the number row and wrap cleanly without overlapping
       `"01"` at 375/768/1440 px. Verified `npm run build` exited 0 and
       `glass-hero.tsx` unchanged.
+12. 23:12 (2026-11-28) - Hidden "04 / Experiments" section behind a single
+    on/off switch:
+    - Added `const SHOW_EXPERIMENTS = false;` in `app/page.tsx` and rendered
+      `{SHOW_EXPERIMENTS && <Experiments />}` (keeping the import, `experiments.tsx`,
+      its `EXPERIMENTS` data array, and its `--ex-*` CSS in `app/globals.css`
+      completely untouched).
+    - Added an optional `sectionNumber?: string` prop to `Contact` in
+      `components/sections/contact.tsx` and passed
+      `sectionNumber={SHOW_EXPERIMENTS ? "05" : "04"}` from `app/page.tsx` so
+      Contact renders `"04 / Contact"` while Experiments is hidden and `"05 / Contact"`
+      when switched back on.
+    - Why: Experiments still holds placeholder entries, so hiding it behind a
+      boolean switch keeps the live page clean while preserving the built
+      component and styles for future experiments.
 
 ## 5. Work Done Till Date
 Grouped by feature. Legend: Done / In progress / Not started.
@@ -351,8 +366,7 @@ Grouped by feature. Legend: Done / In progress / Not started.
   links empty). Earlier Freight Forecasting, Multiplayer Server, and Freelance
   Web Development entries are archived in a comment block at the bottom of
   `components/sections/work.tsx`.
-- 04 Experiments - Done (design/code, 2026-11-26). Content is still 3
-  placeholder entries (// TODO) until the developer supplies real experiments.
+- 04 Experiments - Hidden on purpose (code and data kept).
 - 05 Contact - Done (2026-11-26). Real email, GitHub and LinkedIn.
 - Navbar - Not started (no site navbar; the hero has two CTA buttons only).
 - Animations - Done for finished sections (scroll reveals, hover states,
@@ -463,10 +477,15 @@ State: production build passes (`npm run build`, exit code 0). Ready to commit.
     BOM that breaks the Tailwind build (happened once on globals.css; fixed by
     a byte-exact .NET rewrite). Prefer the file-editor tool or
     [IO.File]::WriteAllText with UTF8Encoding($false).
+13. Do not delete components/sections/experiments.tsx or its --ex-* CSS. Show
+    the section again only by setting SHOW_EXPERIMENTS = true in app/page.tsx
+    after adding real entries.
 
 ## 9. Next Steps / TODO (priority order)
-1. [DONE 2026-11-26] Rebuild Experiments as 04 / EXPERIMENTS with the shared
-   primitives. Remaining: developer to supply real experiment content.
+1. [DONE 2026-11-26 / HIDDEN 2026-11-28] Experiments rebuilt as 04 / EXPERIMENTS
+   and hidden on purpose via `SHOW_EXPERIMENTS = false` in `app/page.tsx`. When
+   the developer has a new project or experiment to showcase, add it to the
+   EXPERIMENTS array and switch SHOW_EXPERIMENTS to true.
 2. [DONE 2026-11-26] Rebuild Contact as 05 / CONTACT with the real email.
 3. IN PROGRESS (Task C): `components/sections/work.tsx` cards: (1) GraphOps SOC
    Workbench (thumbnail + GitHub + LIVE), (2) Stylexy: Barber Shop Booking App
@@ -545,3 +564,26 @@ State: production build passes (`npm run build`, exit code 0). Ready to commit.
   support to Work cards; updated Card 1 ("GraphOps SOC Workbench") to
   `badges: ["Cybersecurity", "Hackathon Nationals"]` and removed `"Cybersecurity"`
   from its tags.
+- 2026-11-28 23:12 - Gemini 4 Argon (Antigravity) - Hid 04 Experiments behind
+  `SHOW_EXPERIMENTS = false` in `app/page.tsx`, made Contact's section number
+  follow the switch (`"04"` while hidden, `"05"` when shown), and added Sections
+  11 and 12 to `PROJECT_LOG.md`.
+- 2026-12-07 22:46 - Gemini 4 Carbon (Antigravity) - Completed 20-point security
+  verification, committed pending working-tree updates (hidden 04 Experiments +
+  restored in-card Work overlay), merged `wip-portfolio` into `main`, and pushed
+  `main` to `origin` (`https://github.com/anurag1exe/My-Portfolio-blog.git`) per
+  developer instruction.
+
+## 11. Intentional Changes (do NOT report these as bugs)
+
+| Date | Change | Where (files) | How to undo |
+| :--- | :--- | :--- | :--- |
+| 2026-11-28 | "04 / Experiments" section hidden from the page (code and data kept) | `app/page.tsx` (`SHOW_EXPERIMENTS`), `components/sections/contact.tsx` (number follows the switch), `experiments.tsx` and `--ex-*` CSS kept untouched | Set `SHOW_EXPERIMENTS = true` after adding real entries. |
+
+## 12. Reminders for the Developer (agents: read ONLY this section at the start of every session and remind the developer about every OPEN item before starting new work)
+
+| Status | Item | Why |
+| :--- | :--- | :--- |
+| OPEN | 1. Experiments section is hidden. If the developer builds or finishes something new (a side project, prototype, experiment), remind them they can showcase it by adding an entry to the `EXPERIMENTS` array and setting `SHOW_EXPERIMENTS = true`; Contact then becomes `"05"` again. | Keeps the section ready to showcase new builds without showing placeholder cards today. |
+| OPEN | 2. Experiments still contains placeholder content (`PLACEHOLDER` badges, `TODO` text). Do NOT switch it on until every placeholder entry is replaced with real content. | Prevents visitors/recruiters from seeing unfinished placeholder cards. |
+| DONE (2026-12-07) | 3. Merged `wip-portfolio` into `main` and pushed to `origin/main` (`My-Portfolio-blog`) on explicit developer request. | Live Vercel deployment updated from `origin/main`. |

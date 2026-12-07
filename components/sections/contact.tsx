@@ -35,7 +35,11 @@ const CONTACT_LINKS: ContactLink[] = [
 
 const delayStyle = (ms: number) => ({ "--sk-delay": `${ms}ms` }) as CSSProperties;
 
-export default function Contact() {
+type ContactProps = {
+  sectionNumber?: string;
+};
+
+export default function Contact({ sectionNumber = "05" }: ContactProps) {
   const sectionRef = useRef<HTMLElement>(null);
 
   /* Scroll reveal: fade-up + blur, fires once per element */
@@ -79,7 +83,7 @@ export default function Contact() {
 
       <div className="contact-container">
         <p className="section-label section-reveal" data-ct-reveal style={delayStyle(0)}>
-          <span className="section-label-accent">05</span> / Contact
+          <span className="section-label-accent">{sectionNumber}</span> / Contact
         </p>
 
         <div className="glass-card contact-card section-reveal" data-ct-reveal style={delayStyle(120)}>
