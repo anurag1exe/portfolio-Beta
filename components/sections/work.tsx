@@ -16,7 +16,7 @@ const PROJECTS: Project[] = [
     title: "GraphOps SOC Workbench",
     badges: ["Cybersecurity", "Hackathon Nationals"],
     description:
-      "Cybersecurity graph-analytics workbench for SOC teams: simulates attack blast radius, finds choke points and maps least-cost attack paths across an environment, built for the Hackfront hackathon.",
+      "Simulates attack blast radius, detects choke points, and maps optimal attack paths across target environments. Built for the Hackfront hackathon.",
     fullDescription:
       "Cybersecurity graph-analytics workbench for SOC teams: simulates attack blast radius, finds choke points and maps least-cost attack paths across an environment, built for the Hackfront hackathon.",
     tags: ["Graph Algorithms", "SIEM", "Dijkstra"],

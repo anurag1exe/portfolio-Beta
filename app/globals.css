@@ -1707,6 +1707,7 @@ html {
 .work-card-desc {
   display: -webkit-box;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
   margin-top: 8px;
@@ -2609,4 +2610,34 @@ html {
   .contact-top-btn {
     min-height: var(--mb-tap-min);
   }
+}
+
+/* =============================================================
+   CONTRAST FIX (--cx-*)
+   WCAG AA (>=4.5:1) text-color overrides for non-decorative small
+   text (<18px) across sections and glass/white card surfaces.
+   Leaves heading gradients, pill/button fills, borders, glows,
+   the hero, and aria-hidden decorative elements untouched.
+   ============================================================= */
+:root {
+  --cx-accent-text: #0369a1;
+  --cx-muted-text: #475569;
+}
+
+.about-label,
+.about-card-label,
+.section-label,
+.work-status,
+.work-overlay-kicker,
+.contact-link-label,
+.contact-footer-text {
+  color: var(--cx-muted-text);
+}
+
+.about-label-num,
+.about-row-label,
+.section-label-accent,
+.work-card-index,
+.experiments-link:hover {
+  color: var(--cx-accent-text);
 }

@@ -13,7 +13,7 @@ const CONTACT_COPY = {
   titleStart: "Let's build something",
   titleGradient: "meaningful.",
   // TODO: replace with your own closing pitch if you want different wording
-  sub: "Have an idea, a project or an opportunity? My inbox is open, and I usually reply quickly.",
+  sub: "Have an idea, a project or an opportunity? My inbox is open, and I typically reply within 24 hours.",
   cta: "Email me",
   footerTagline: "Think / Build / Repeat",
   footerCopyright: "© 2026 Anurag Kumar",
